@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Projects</title>
+</head>
+<body>
+
+<h2>Projects</h2>
+{% if projects %}
+
+
+
+{% for project in projects %}
+    <h3>{{ project.title }}</h3>
+    <ul>
+        {% for skill in project.skills.all %}
+            <li>{{ skill.name }}</li>
+        {% empty %}
+            <li>No skills</li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+{% endif %}
+</body>
+</html>
